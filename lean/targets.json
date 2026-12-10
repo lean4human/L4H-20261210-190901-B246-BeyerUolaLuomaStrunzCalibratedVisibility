@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190901-B246-BeyerUolaLuomaStrunzCalibratedVisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ and $0<\\lambda,\\gamma<1$. On $\\mathbb{C}^d$, let $E_{aa}=|a\\rangle\\langle a|$ be the standard rank-one projectors, with outcomes indexed by $J=\\{0,\\ldots,d-1\\}$. Define the initial and final white-noise effects and the rotated final effects by\n$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$\nThe unitary $U$ ranges over all $d\\times d$ unitaries, so this includes every relative choice of the two measurement bases.\n\nSuppose that for every $U$ there is a POVM $(W_{ab}^U)_{a,b\\in J}$, meaning $W_{ab}^U\\succeq 0$ for all $a,b$ and $\\sum_{a,b}W_{ab}^U=I$, with these two properties.\n\n1. **Average condition (i).** For all real energy assignments $f,g:J\\to\\mathbb{R}$,\n   $$\n   \\sum_{a,b}(g(b)-f(a))W_{ab}^U=\\sum_b g(b)B_b^U-\\sum_a f(a)A_a.\n   $$\n2. **Fluctuation condition (ii).** For every density matrix $\\rho$ diagonal in the initial basis and all $a,b\\in J$, the joint probabilities agree with those of the Lüders sequential measurement.\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$\n\nProve the necessity of the visibility bound\n$$\n\\gamma\\le\\frac{2\\kappa}{d+2\\kappa-d\\kappa},\\qquad\n\\kappa=2\\sqrt{\\lambda+\\frac{1-\\lambda}{d}}\\sqrt{\\frac{1-\\lambda}{d}}\n+(d-2)\\frac{1-\\lambda}{d}.\n$$",
+          "title": "Beyer–Uola–Luoma–Strunz conjecture on the optimal visibility bound for joint quantum work measurements",
+          "value": "Necessity together with the paper’s construction determines the exact range of visibilities for which a single joint measurement for each evolution can preserve both average work and the diagonal-state fluctuation statistics."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$，且 $0<\\lambda,\\gamma<1$。在 $\\mathbb{C}^d$ 上，令 $E_{aa}=|a\\rangle\\langle a|$ 为标准秩一投影，测量结果的指标集为 $J=\\{0,\\ldots,d-1\\}$。定义初始和末次测量的白噪声效应，以及经演化后的末次测量效应\n$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$\n酉矩阵 $U$ 遍历全部 $d\\times d$ 酉矩阵，因而涵盖两组测量基的所有相对取向。\n\n假设对每个 $U$，都存在满足下列两个条件的联合正算子值测度（POVM）$(W_{ab}^U)_{a,b\\in J}$，其中每个 $W_{ab}^U\\succeq 0$，且 $\\sum_{a,b}W_{ab}^U=I$。\n\n1. **平均条件 (i)。** 对任意实值能量赋值 $f,g:J\\to\\mathbb{R}$，有\n   $$\n   \\sum_{a,b}(g(b)-f(a))W_{ab}^U=\\sum_b g(b)B_b^U-\\sum_a f(a)A_a.\n   $$\n2. **涨落条件 (ii)。** 对每个在初始测量基下对角的密度矩阵 $\\rho$ 和任意 $a,b\\in J$，联合概率满足 Lüders 顺序测量给出的等式\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$\n\n证明如下可见度界是必要的\n$$\n\\gamma\\le\\frac{2\\kappa}{d+2\\kappa-d\\kappa},\\qquad\n\\kappa=2\\sqrt{\\lambda+\\frac{1-\\lambda}{d}}\\sqrt{\\frac{1-\\lambda}{d}}\n+(d-2)\\frac{1-\\lambda}{d}.\n$$",
+          "title": "Beyer–Uola–Luoma–Strunz 关于量子功联合测量最优可见度界的猜想",
+          "value": "必要性与原论文的构造合起来，精确刻画了在每种酉演化下都能用一个联合测量同时保持平均功和对角输入态涨落统计的可见度范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Konstantin Beyer",
+          "Roope Uola",
+          "Kimmo Luoma",
+          "Walter T. Strunz"
+        ],
+        "locator": "arXiv:2111.02854v2, p. 4, “A model for a joint observable of unsharp energies,” paragraph beginning “The ansatz for the effects” after Eqs. (8)–(9). Model (5) and the following Lüders-instrument sentence are on p. 4. Conditions (i) and (ii) are on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Beyer, Uola, Luoma and Strunz prove sufficiency via Eqs. (6)–(7) on p. 4 and Supplemental Material Eqs. (S.3), (S.18)–(S.19). They conjecture optimality. TrureTuring proves universal necessity for the same model in the cited fixed theorem.",
+        "revision": "3003efb57ee3a124c7b879367bae8eb79f6aa1c0",
+        "sha256": "9a9f6c47b5c9432fc96f00acfb452a439ed348cf7120c104a5749d210e4dfecb"
+      },
+      "state": "preparing",
+      "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
+    }
+  }
 }
