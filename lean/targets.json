@@ -31,11 +31,11 @@
           "Kimmo Luoma",
           "Walter T. Strunz"
         ],
-        "locator": "arXiv:2111.02854v2, p. 4, “A model for a joint observable of unsharp energies,” paragraph beginning “The ansatz for the effects” after Eqs. (8)–(9). Model (5) and the following Lüders-instrument sentence are on p. 4. Conditions (i) and (ii) are on p. 3.",
+        "locator": "arXiv:2111.02854v2, p. 4, “A model for a joint observable of unsharp energies,” sentence starting “The ansatz for the effects” in the discussion following equations eight and nine. Model (5) and the following Lüders-instrument sentence are on p. 4. Conditions (i) and (ii) are on p. 3.",
         "path": "README.md",
-        "prior_credit": "Beyer, Uola, Luoma and Strunz prove sufficiency via Eqs. (6)–(7) on p. 4 and Supplemental Material Eqs. (S.3), (S.18)–(S.19). They conjecture optimality. TrureTuring proves universal necessity for the same model in the cited fixed theorem.",
-        "revision": "3003efb57ee3a124c7b879367bae8eb79f6aa1c0",
-        "sha256": "9a9f6c47b5c9432fc96f00acfb452a439ed348cf7120c104a5749d210e4dfecb"
+        "prior_credit": "Beyer, Uola, Luoma and Strunz prove sufficiency via Eqs. (6)–(7) on p. 4 and Supplemental Material Eqs. (S.3), (S.18)–(S.19). They conjecture optimality. Trureturing proves universal necessity for the same model in the cited fixed theorem.",
+        "revision": "334c653b26b4e8b55755177b7f24cbb0e7da93b2",
+        "sha256": "0e1c32f0d819720278be7b7e8b56cf4b16ff6a27541bfaff5ea1815c05ce1955"
       },
       "state": "preparing",
       "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
