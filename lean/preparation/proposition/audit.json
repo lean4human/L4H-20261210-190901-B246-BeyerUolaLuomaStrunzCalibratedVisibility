@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binary measurement case is included and the sharp and trivial visibility endpoints are outside the domain.",
+      "clause": "parameters-and-outcomes",
+      "conclusion": "These parameters are shared by the two effect families and the final bound.",
+      "definitions": "The standard coordinate basis has one vector per finite index and the complex matrices have that dimension.",
+      "dependencies": "Mathlib provides the natural and real domains, finite indices and square complex matrices.",
+      "hypotheses": "Dimension is at least two and each visibility is strictly between zero and one.",
+      "nonvacuity": "Dimension two and two visibilities equal to one half satisfy the scalar assumptions.",
+      "quantifiers": "The outer proposition quantifies over every natural dimension and both real visibility parameters independently.",
+      "scope_and_credit": "The model paragraph around equation five and the bound discussion on page four supply these ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same definitions apply in dimension two, with the identity divided by two in the noise term.",
+      "clause": "white-noise-effects",
+      "conclusion": "The initial family uses the initial visibility, and the unrotated final family uses the final visibility.",
+      "definitions": "Each effect combines the rank one coordinate projector with the identity using its own visibility and its own noise coefficient divided by dimension.",
+      "dependencies": "The definitions use the ordinary matrix unit, matrix identity and scalar multiplication after casting the real weights.",
+      "hypotheses": "The dimension is positive and the visibilities lie strictly between zero and one, so both spectral weights are positive.",
+      "nonvacuity": "Summing the coordinate projectors gives the identity, so the noisy effects are positive and each family is normalized.",
+      "quantifiers": "An effect is defined for each initial outcome and each final outcome in the same cardinality outcome set.",
+      "scope_and_credit": "Equation five defines the original families in their energy bases. The final basis is accounted for by the unitary clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity evolution yields the original final family in every allowed dimension.",
+      "clause": "heisenberg-rotation",
+      "conclusion": "The final effect in each condition is the rotated final effect.",
+      "definitions": "The matrix star is conjugate transpose. Multiplying by the adjoint on the left and the original unitary on the right gives the Heisenberg rotation.",
+      "dependencies": "Matrix adjoint and multiplication come from Mathlib and preserve the finite complex matrix domain.",
+      "hypotheses": "Membership in the matrix unitary group supplies the unitarity used by the rotation.",
+      "nonvacuity": "Every relative basis change is representable among the unitaries, including the aligned case.",
+      "quantifiers": "Each unitary produces the rotated effect for each final outcome.",
+      "scope_and_credit": "The rotation is stated next to equation one on page three. Page four requires every relative evolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unitary membership includes identity and covers all relative basis orientations in dimension two.",
+      "clause": "unitary-and-parent-quantifiers",
+      "conclusion": "This universal existence assumption is the antecedent of the necessary visibility bound.",
+      "definitions": "The parent is a matrix valued function on ordered pairs of outcomes and the conjunction applies to the same witness.",
+      "dependencies": "The unitary group, finite product of outcome sets, and the three local predicates express all obligations of the parent.",
+      "hypotheses": "For fixed dimension and visibilities, every unitary must admit a positive normalized parent obeying both conditions.",
+      "nonvacuity": "The source construction for the sufficient region gives instances where every unitary admits the required witness.",
+      "quantifiers": "The parent witness is existential inside the universal unitary binder and may depend on that unitary.",
+      "scope_and_credit": "Page four fixes the measurements and lets the parent vary with evolution in the discussion before equation eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness permits zero effects and singular effects at the boundary of the cone.",
+      "clause": "positive-normalized-parent",
+      "conclusion": "The family is a joint positive operator valued measurement on the outcome pairs.",
+      "definitions": "The predicate combines pointwise positive semidefiniteness with equality of the finite sum to the matrix identity.",
+      "dependencies": "The predicate uses Mathlib matrix positivity, the finite sum over the outcome type and the matrix identity.",
+      "hypotheses": "The outcome type is finite, and the parent effects are square complex matrices on the underlying Hilbert space.",
+      "nonvacuity": "The space of positive normalized outcome families is populated, and the other conditions restrict the possibilities.",
+      "quantifiers": "Every ordered outcome pair has a positive semidefinite effect, and normalization sums over all pairs.",
+      "scope_and_credit": "The definition of a measurement on page two and the parent marginal criterion on page three use these conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, negative, constant and single outcome assignments are included among the real functions.",
+      "clause": "average-condition",
+      "conclusion": "The matrix identity reproduces average work and is equivalent to the two source marginals by single outcome assignments.",
+      "definitions": "The double sum weights the parent by the final energy minus the initial energy and the right side is the difference of the rotated final and initial averages.",
+      "dependencies": "The definition uses finite sums, real scalars cast to complex scalars, and the Heisenberg rotated effects.",
+      "hypotheses": "Both functions have the full finite outcome set as domain. The parent is the one already chosen for the unitary.",
+      "nonvacuity": "Assignments supported on individual outcomes recover each marginal, so the universal equality constrains the parent.",
+      "quantifiers": "For a fixed parent, the operator equality quantifies over all real initial and final energy assignments.",
+      "scope_and_credit": "Page three gives condition one and proves the marginal equivalence in equations two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lüders map remains defined on singular input states, including basis projectors.",
+      "clause": "luders-instrument",
+      "conclusion": "The resulting unnormalized matrix is the input to the rotated final effect in the sequential probability.",
+      "definitions": "The positive square root of the initial effect acts on both sides of the input density matrix.",
+      "dependencies": "Mathlib continuous functional calculus gives the matrix square root, followed by the two matrix multiplications.",
+      "hypotheses": "The initial effect is positive, with strictly positive eigenvalues under the visibility bounds.",
+      "nonvacuity": "An initial effect acts by a positive weight on each basis state in the allowed visibility range.",
+      "quantifiers": "The initial instrument is used for each initial outcome and every input state of the fluctuation condition.",
+      "scope_and_credit": "The instrument appears immediately after equation five and the sequential probability appears in equation one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States with zero diagonal entries are admissible, and the maximally mixed state is also admissible.",
+      "clause": "diagonal-density-domain",
+      "conclusion": "The fluctuation equality is required for exactly the initially diagonal density states.",
+      "definitions": "The off diagonal entries vanish in the chosen initial basis. Positive semidefiniteness and trace one define a density matrix.",
+      "dependencies": "The matrix trace, entry coordinates and positive semidefinite predicate are the Mathlib operations used here.",
+      "hypotheses": "The state assumptions and all ordered outcome pairs belong to the fluctuation condition.",
+      "nonvacuity": "Each coordinate projector has trace one and is positive and diagonal, so the domain includes pure states.",
+      "quantifiers": "The quantifier ranges over every square complex input matrix satisfying positivity, trace one and diagonality.",
+      "scope_and_credit": "The initial energy basis is the basis in the source definition of the fluctuation condition on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality applies to zero probabilities, basis input states and the case of identity evolution.",
+      "clause": "fluctuation-condition",
+      "conclusion": "The trace equality reproduces the sequential outcome probabilities with the same initial and final indices.",
+      "definitions": "The left trace is the joint measurement probability. The right trace pairs the rotated final effect with the Lüders output.",
+      "dependencies": "The condition uses the matrix trace, matrix multiplication, Heisenberg rotation and the local Lüders map.",
+      "hypotheses": "The same parent as in the average condition is used, with the fixed initial instrument and the unitary specific final effects.",
+      "nonvacuity": "Testing with the basis projectors already constrains the diagonal entries of each parent effect.",
+      "quantifiers": "The equality is required for every diagonal density matrix and every ordered pair of outcomes.",
+      "scope_and_credit": "Page three states condition two and equation one, and the supplement verifies the source construction in equations one through three of the supplement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the residual coefficient term vanishes. Equality remains permitted and the denominator is positive on the domain.",
+      "clause": "necessary-visibility-bound",
+      "conclusion": "The numerator is twice the coefficient and the denominator is the dimension plus twice the coefficient minus dimension times the coefficient. The inequality is weak.",
+      "definitions": "The coefficient uses two times the product of the two source square roots plus the dimension minus two times the noise coefficient.",
+      "dependencies": "The target uses Mathlib real square roots and division. The fixed external theorem proves the resulting necessity implication.",
+      "hypotheses": "Dimension is at least two, the visibilities are interior, and each unitary must admit a parent meeting both conditions.",
+      "nonvacuity": "The coefficient is strictly between zero and one by the strict geometric mean bound on the two positive spectral weights, so the denominator is positive. The source construction attains the bound.",
+      "quantifiers": "For every parameter choice in the domain, the universal parent existence hypothesis implies an upper bound on final visibility.",
+      "scope_and_credit": "Equations eight and nine give the bound and the authors prove sufficiency. The conjecture below them asks for optimality, and Trureturing supplies necessity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "150504d63cca01907c97eeb0760e68634a716a39bbf7eee2b0a0054edadc6996",
+  "repository": "lean4human/L4H-20261210-190901-B246-BeyerUolaLuomaStrunzCalibratedVisibility",
+  "reviewer_operation": "site-review-mXcyOPOLsHJ5IGLJoA88pp2QFkOvQjhIaq75j3W2UM8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The right column of page four makes the optimality conjecture for the white noise model after equations eight and nine. The source provides the sufficient direction. The frozen text and Lean proposition cover the remaining necessary direction with the full pair of visibility ranges, every unitary, a joint positive normalized parent for each unitary, the average condition for all real assignments, and the Lüders fluctuation condition for all initially diagonal density matrices and outcome pairs. The common initial basis is a coordinate choice and the independent final basis is absorbed by the universal rotation. The supplement explicitly treats the equal visibility specialization.",
+  "source_digest": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0",
+  "target_id": "proposition"
+}

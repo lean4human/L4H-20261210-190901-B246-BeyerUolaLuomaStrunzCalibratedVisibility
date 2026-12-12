@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and $0<\\lambda,\\gamma<1$. On $\\mathbb{C}^d$, let $E_{aa}=|a\\rangle\\langle a|$ be the standard rank-one projectors, with outcomes indexed by $J=\\{0,\\ldots,d-1\\}$. Define the initial and final white-noise effects and the rotated final effects by",
+      "id": "parameters-and-outcomes",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ lam gam : ℝ,\n    0 < lam → lam < 1 → 0 < gam → gam < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d\\ge 2$ and $0<\\lambda,\\gamma<1$. On $\\mathbb{C}^d$, let $E_{aa}=|a\\rangle\\langle a|$ be the standard rank-one projectors, with outcomes indexed by $J=\\{0,\\ldots,d-1\\}$. Define the initial and final white-noise effects and the rotated final effects by\n$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$",
+      "id": "white-noise-effects",
+      "lean_fragment": "/-- The initial white-noise effect from Eq. (5). -/\nnoncomputable def CalibratedVisibility.effA\n    (d : ℕ) (lam : ℝ) (a : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  (lam : ℂ) • Matrix.single a a 1 + (((1-lam)/d : ℝ) : ℂ) • 1\n\n/-- The final white-noise effect from Eq. (5). -/\nnoncomputable def CalibratedVisibility.effB\n    (d : ℕ) (gam : ℝ) (b : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  (gam : ℂ) • Matrix.single b b 1 + (((1-gam)/d : ℝ) : ℂ) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$\nThe unitary $U$ ranges over all $d\\times d$ unitaries, so this includes every relative choice of the two measurement bases.",
+      "id": "heisenberg-rotation",
+      "lean_fragment": "noncomputable def CalibratedVisibility.effBU {d : ℕ} {gam : ℝ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (b : Fin d) :=\n  star U * CalibratedVisibility.effB d gam b * U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unitary $U$ ranges over all $d\\times d$ unitaries, so this includes every relative choice of the two measurement bases.\n\nSuppose that for every $U$ there is a POVM $(W_{ab}^U)_{a,b\\in J}$, meaning $W_{ab}^U\\succeq 0$ for all $a,b$ and $\\sum_{a,b}W_{ab}^U=I$, with these two properties.",
+      "id": "unitary-and-parent-quantifiers",
+      "lean_fragment": "    (∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      ∃ W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n        CalibratedVisibility.IsPOVM W ∧\n        CalibratedVisibility.AverageCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U) ∧\n        CalibratedVisibility.FluctuationCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every $U$ there is a POVM $(W_{ab}^U)_{a,b\\in J}$, meaning $W_{ab}^U\\succeq 0$ for all $a,b$ and $\\sum_{a,b}W_{ab}^U=I$, with these two properties.",
+      "id": "positive-normalized-parent",
+      "lean_fragment": "def CalibratedVisibility.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. **Average condition (i).** For all real energy assignments $f,g:J\\to\\mathbb{R}$,\n   $$\n   \\sum_{a,b}(g(b)-f(a))W_{ab}^U=\\sum_b g(b)B_b^U-\\sum_a f(a)A_a.\n   $$",
+      "id": "average-condition",
+      "lean_fragment": "def CalibratedVisibility.AverageCondition {d : ℕ}\n    (W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ)\n    (A B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ f g : Fin d → ℝ,\n    ∑ a, ∑ b, ((g b - f a : ℝ) : ℂ) • W (a,b) =\n      ∑ b, (g b : ℂ) • B b - ∑ a, (f a : ℂ) • A a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Fluctuation condition (ii).** For every density matrix $\\rho$ diagonal in the initial basis and all $a,b\\in J$, the joint probabilities agree with those of the Lüders sequential measurement.\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$",
+      "id": "luders-instrument",
+      "lean_fragment": "noncomputable def CalibratedVisibility.luders\n    {d : ℕ} (A rho : Matrix (Fin d) (Fin d) ℂ) :=\n  CFC.sqrt A * rho * CFC.sqrt A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The system has dimension $d\\ge 2$ and the initial and final visibilities satisfy $0<\\lambda<1$ and $0<\\gamma<1$. The initial measurement uses the Lüders instrument. A diagonal input state is a positive semidefinite matrix of trace one, diagonal in the initial measurement basis.",
+      "id": "diagonal-density-domain",
+      "lean_fragment": "  ∀ rho : Matrix (Fin d) (Fin d) ℂ, rho.PosSemidef → rho.trace = 1 →\n    (∀ i j, i ≠ j → rho i j = 0) → ∀ a b,\n      (W (a,b) * rho).trace = (B b * CalibratedVisibility.luders (A a) rho).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Fluctuation condition (ii).** For every density matrix $\\rho$ diagonal in the initial basis and all $a,b\\in J$, the joint probabilities agree with those of the Lüders sequential measurement.\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$",
+      "id": "fluctuation-condition",
+      "lean_fragment": "def CalibratedVisibility.FluctuationCondition {d : ℕ}\n    (W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ)\n    (A B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ rho : Matrix (Fin d) (Fin d) ℂ, rho.PosSemidef → rho.trace = 1 →\n    (∀ i j, i ≠ j → rho i j = 0) → ∀ a b,\n      (W (a,b) * rho).trace = (B b * CalibratedVisibility.luders (A a) rho).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the necessity of the visibility bound\n$$\n\\gamma\\le\\frac{2\\kappa}{d+2\\kappa-d\\kappa},\\qquad\n\\kappa=2\\sqrt{\\lambda+\\frac{1-\\lambda}{d}}\\sqrt{\\frac{1-\\lambda}{d}}\n+(d-2)\\frac{1-\\lambda}{d}.\n$$",
+      "id": "necessary-visibility-bound",
+      "lean_fragment": "noncomputable def CalibratedVisibility.kappa (d : ℕ) (lam : ℝ) : ℝ :=\n  2 * Real.sqrt (lam + (1-lam)/d) * Real.sqrt ((1-lam)/d) +\n    ((d : ℝ)-2) * ((1-lam)/d)\n\nnoncomputable def CalibratedVisibility.visibilityBound (d : ℕ) (lam : ℝ) : ℝ :=\n  2 * CalibratedVisibility.kappa d lam /\n    (d + 2 * CalibratedVisibility.kappa d lam - d * CalibratedVisibility.kappa d lam)\n\n/-- Necessity of Eq. (8) when the two conditions can be met for every unitary. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ lam gam : ℝ,\n    0 < lam → lam < 1 → 0 < gam → gam < 1 →\n    (∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      ∃ W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n        CalibratedVisibility.IsPOVM W ∧\n        CalibratedVisibility.AverageCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U) ∧\n        CalibratedVisibility.FluctuationCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U)) →\n      gam ≤ CalibratedVisibility.visibilityBound d lam",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-471caf96511e51ea825ebd5f5f8570ff928e56ec",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the necessity question precise. If each unitary evolution admits a joint measurement obeying both conditions with the white noise effects and the initial Lüders instrument, the final visibility must lie at or below the threshold determined by dimension and initial visibility.",
+      "credit": "Konstantin Beyer, Roope Uola, Kimmo Luoma and Walter T. Strunz proposed optimality and proved sufficiency by constructing a joint measurement. The fixed Trureturing theorem proves necessity for arbitrary joint measurements under the same conditions.",
+      "motivation": "White noise can make a single joint measurement reproduce both average work and the sequential outcome probabilities of inputs diagonal in the initial energy basis. The authors ask whether their visibility threshold is optimal when this is required for every intermediate unitary evolution.",
+      "statement": "Let $d\\ge 2$ and $0<\\lambda,\\gamma<1$. On $\\mathbb{C}^d$, let $E_{aa}=|a\\rangle\\langle a|$ be the standard rank-one projectors, with outcomes indexed by $J=\\{0,\\ldots,d-1\\}$. Define the initial and final white-noise effects and the rotated final effects by\n$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$\nThe unitary $U$ ranges over all $d\\times d$ unitaries, so this includes every relative choice of the two measurement bases.\n\nSuppose that for every $U$ there is a POVM $(W_{ab}^U)_{a,b\\in J}$, meaning $W_{ab}^U\\succeq 0$ for all $a,b$ and $\\sum_{a,b}W_{ab}^U=I$, with these two properties.\n\n1. **Average condition (i).** For all real energy assignments $f,g:J\\to\\mathbb{R}$,\n   $$\n   \\sum_{a,b}(g(b)-f(a))W_{ab}^U=\\sum_b g(b)B_b^U-\\sum_a f(a)A_a.\n   $$\n2. **Fluctuation condition (ii).** For every density matrix $\\rho$ diagonal in the initial basis and all $a,b\\in J$, the joint probabilities agree with those of the Lüders sequential measurement.\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$\n\nProve the necessity of the visibility bound\n$$\n\\gamma\\le\\frac{2\\kappa}{d+2\\kappa-d\\kappa},\\qquad\n\\kappa=2\\sqrt{\\lambda+\\frac{1-\\lambda}{d}}\\sqrt{\\frac{1-\\lambda}{d}}\n+(d-2)\\frac{1-\\lambda}{d}.\n$$",
+      "title": "Beyer–Uola–Luoma–Strunz conjecture on the optimal visibility bound for joint quantum work measurements"
+    },
+    "zh": {
+      "contribution": "冻结命题表述猜想的必要方向。在白噪声效应和初始吕德斯仪器下，若每种酉演化都允许一个同时满足平均条件和涨落条件的联合测量，则末次可见度不得超过由维数和初始可见度决定的阈值。",
+      "credit": "康斯坦丁·拜尔、鲁佩·乌奥拉、基莫·卢奥马与瓦尔特·施特伦茨构造了满足条件的联合测量，证明充分性并提出最优性猜想。固定版本的 Trureturing 定理在同一模型下对所有满足条件的联合测量证明必要性。",
+      "motivation": "白噪声使单个联合测量能够同时复现平均功和初始能量基下对角输入态的顺序测量概率。原作者询问，对每种中间酉演化均要求这一性质时，他们给出的可见度界是否最优。",
+      "statement": "设 $d\\ge 2$，且 $0<\\lambda,\\gamma<1$。在 $\\mathbb{C}^d$ 上，令 $E_{aa}=|a\\rangle\\langle a|$ 为标准秩一投影，测量结果的指标集为 $J=\\{0,\\ldots,d-1\\}$。定义初始和末次测量的白噪声效应，以及经演化后的末次测量效应\n$$\nA_a=\\lambda E_{aa}+\\frac{1-\\lambda}{d}I,\\qquad\nB_b=\\gamma E_{bb}+\\frac{1-\\gamma}{d}I,\\qquad B_b^U=U^\\dagger B_bU .\n$$\n酉矩阵 $U$ 遍历全部 $d\\times d$ 酉矩阵，因而涵盖两组测量基的所有相对取向。\n\n假设对每个 $U$，都存在满足下列两个条件的联合正算子值测度（POVM）$(W_{ab}^U)_{a,b\\in J}$，其中每个 $W_{ab}^U\\succeq 0$，且 $\\sum_{a,b}W_{ab}^U=I$。\n\n1. **平均条件 (i)。** 对任意实值能量赋值 $f,g:J\\to\\mathbb{R}$，有\n   $$\n   \\sum_{a,b}(g(b)-f(a))W_{ab}^U=\\sum_b g(b)B_b^U-\\sum_a f(a)A_a.\n   $$\n2. **涨落条件 (ii)。** 对每个在初始测量基下对角的密度矩阵 $\\rho$ 和任意 $a,b\\in J$，联合概率满足 Lüders 顺序测量给出的等式\n   $$\n   \\operatorname{Tr}(W_{ab}^U\\rho)\n   =\\operatorname{Tr}\\!\\left(B_b^U\\sqrt{A_a}\\,\\rho\\,\\sqrt{A_a}\\right).\n   $$\n\n证明如下可见度界是必要的\n$$\n\\gamma\\le\\frac{2\\kappa}{d+2\\kappa-d\\kappa},\\qquad\n\\kappa=2\\sqrt{\\lambda+\\frac{1-\\lambda}{d}}\\sqrt{\\frac{1-\\lambda}{d}}\n+(d-2)\\frac{1-\\lambda}{d}.\n$$",
+      "title": "Beyer–Uola–Luoma–Strunz 关于量子功联合测量最优可见度界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190901-B246-BeyerUolaLuomaStrunzCalibratedVisibility",
+  "review_scope": {
+    "boundary_cases": "The case of dimension two and equality at the bound are included. Visibility endpoints lie outside the stated open intervals. Diagonal states of deficient rank are allowed.",
+    "correspondence": {
+      "conclusion": "The final visibility is bounded above by the ratio in equation eight. Its coefficient is the sum of twice the product of the two square root factors and the remaining contribution in equation nine.",
+      "correspondence": "Finite complex matrices represent the operators in the initial energy basis. The arbitrary unitary absorbs the independent final basis and the intermediate evolution. Finite sums and traces express the operator and probability equalities directly.",
+      "definitions": "The target defines the two white noise effect families, Heisenberg rotation, Lüders map, positive normalized parent and diagonal density matrices. The average and fluctuation conditions are the operator and trace equalities from page three.",
+      "hypotheses": "For every natural dimension at least two and every pair of strictly interior real visibilities, each intermediate unitary must admit a single parent measurement that satisfies both source conditions over their complete domains.",
+      "reviewer": "site-review-mXcyOPOLsHJ5IGLJoA88pp2QFkOvQjhIaq75j3W2UM8",
+      "scope": "The frozen implication covers necessity for independently chosen initial and final visibilities in the stated white noise model. The original construction supplies the sufficient direction. The supplement also explicitly discusses equal visibilities.",
+      "source_statement": "The right column of page four of the second arXiv version conjectures optimality immediately after introducing the bound and its coefficient. It refers to the white noise model in equation five and the fluctuation condition defined on page three."
+    },
+    "dependencies": "The frozen statement imports Mathlib and defines its quantum predicates locally. The external Trureturing declaration supplies the necessity proof at its fixed revision.",
+    "domains": "Natural dimensions at least two, real visibilities strictly between zero and one, all complex unitaries in the stated dimension, all real energy assignments and all initially diagonal density matrices.",
+    "nonvacuity": "The identity belongs to the unitary group and basis projectors are diagonal density matrices. In dimension two the paper’s sufficient region includes initial and final visibilities both equal to one half.",
+    "preparer": "site-publication-471caf96511e51ea825ebd5f5f8570ff928e56ec",
+    "reviewer": "site-review-mXcyOPOLsHJ5IGLJoA88pp2QFkOvQjhIaq75j3W2UM8",
+    "source_sha256": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0",
+    "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Konstantin Beyer",
+      "Roope Uola",
+      "Kimmo Luoma",
+      "Walter T. Strunz"
+    ],
+    "locator": "On page four, the conjecture is in the right column of the section “A model for a joint observable of unsharp energies”. In the discussion after equations eight and nine, it immediately follows the sentence beginning “The ansatz for the effects”. Equation five and the following text give the white-noise model and the Lüders instrument. Page three defines the average and fluctuation conditions.",
+    "path": "README.md",
+    "prior_credit": "Beyer, Uola, Luoma and Strunz prove sufficiency on page four using equations six through nine. The supplement gives the fluctuation calculation on page six and the sufficient bound on page seven. They conjecture optimality. The fixed Trureturing theorem at lines 313 through 350 proves necessity for the same white-noise model.",
+    "revision": "471caf96511e51ea825ebd5f5f8570ff928e56ec",
+    "sha256": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0"
+  },
+  "source_digest": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0",
+  "sources": {
+    "README.md": {
+      "sha256": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\nopen Matrix\n\n/-- The initial white-noise effect from Eq. (5). -/\nnoncomputable def CalibratedVisibility.effA\n    (d : ℕ) (lam : ℝ) (a : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  (lam : ℂ) • Matrix.single a a 1 + (((1-lam)/d : ℝ) : ℂ) • 1\n\n/-- The final white-noise effect from Eq. (5). -/\nnoncomputable def CalibratedVisibility.effB\n    (d : ℕ) (gam : ℝ) (b : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  (gam : ℂ) • Matrix.single b b 1 + (((1-gam)/d : ℝ) : ℂ) • 1\n\nnoncomputable def CalibratedVisibility.effBU {d : ℕ} {gam : ℝ}\n    (U : Matrix (Fin d) (Fin d) ℂ) (b : Fin d) :=\n  star U * CalibratedVisibility.effB d gam b * U\n\nnoncomputable def CalibratedVisibility.luders\n    {d : ℕ} (A rho : Matrix (Fin d) (Fin d) ℂ) :=\n  CFC.sqrt A * rho * CFC.sqrt A\n\ndef CalibratedVisibility.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1\n\n/-- Condition (i) for all real energy assignments. -/\ndef CalibratedVisibility.AverageCondition {d : ℕ}\n    (W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ)\n    (A B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ f g : Fin d → ℝ,\n    ∑ a, ∑ b, ((g b - f a : ℝ) : ℂ) • W (a,b) =\n      ∑ b, (g b : ℂ) • B b - ∑ a, (f a : ℂ) • A a\n\n/-- Condition (ii) for every diagonal input density matrix. -/\ndef CalibratedVisibility.FluctuationCondition {d : ℕ}\n    (W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ)\n    (A B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ rho : Matrix (Fin d) (Fin d) ℂ, rho.PosSemidef → rho.trace = 1 →\n    (∀ i j, i ≠ j → rho i j = 0) → ∀ a b,\n      (W (a,b) * rho).trace = (B b * CalibratedVisibility.luders (A a) rho).trace\n\nnoncomputable def CalibratedVisibility.kappa (d : ℕ) (lam : ℝ) : ℝ :=\n  2 * Real.sqrt (lam + (1-lam)/d) * Real.sqrt ((1-lam)/d) +\n    ((d : ℝ)-2) * ((1-lam)/d)\n\nnoncomputable def CalibratedVisibility.visibilityBound (d : ℕ) (lam : ℝ) : ℝ :=\n  2 * CalibratedVisibility.kappa d lam /\n    (d + 2 * CalibratedVisibility.kappa d lam - d * CalibratedVisibility.kappa d lam)\n\n/-- Necessity of Eq. (8) when the two conditions can be met for every unitary. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ lam gam : ℝ,\n    0 < lam → lam < 1 → 0 < gam → gam < 1 →\n    (∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      ∃ W : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n        CalibratedVisibility.IsPOVM W ∧\n        CalibratedVisibility.AverageCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U) ∧\n        CalibratedVisibility.FluctuationCondition W\n          (CalibratedVisibility.effA d lam) (CalibratedVisibility.effBU (gam := gam) U)) →\n      gam ≤ CalibratedVisibility.visibilityBound d lam\n",
+    "state": "preparing",
+    "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
+  },
+  "target_id": "proposition"
+}
