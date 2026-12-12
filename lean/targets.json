@@ -24,6 +24,30 @@
           "value": "必要性与原论文的构造合起来，精确刻画了在每种酉演化下都能用一个联合测量同时保持平均功和对角输入态涨落统计的可见度范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The case of dimension two and equality at the bound are included. Visibility endpoints lie outside the stated open intervals. Diagonal states of deficient rank are allowed.",
+        "correspondence": {
+          "conclusion": "The final visibility is bounded above by the ratio in equation eight. Its coefficient is the sum of twice the product of the two square root factors and the remaining contribution in equation nine.",
+          "correspondence": "Finite complex matrices represent the operators in the initial energy basis. The arbitrary unitary absorbs the independent final basis and the intermediate evolution. Finite sums and traces express the operator and probability equalities directly.",
+          "definitions": "The target defines the two white noise effect families, Heisenberg rotation, Lüders map, positive normalized parent and diagonal density matrices. The average and fluctuation conditions are the operator and trace equalities from page three.",
+          "hypotheses": "For every natural dimension at least two and every pair of strictly interior real visibilities, each intermediate unitary must admit a single parent measurement that satisfies both source conditions over their complete domains.",
+          "reviewer": "site-review-mXcyOPOLsHJ5IGLJoA88pp2QFkOvQjhIaq75j3W2UM8",
+          "scope": "The frozen implication covers necessity for independently chosen initial and final visibilities in the stated white noise model. The original construction supplies the sufficient direction. The supplement also explicitly discusses equal visibilities.",
+          "source_statement": "The right column of page four of the second arXiv version conjectures optimality immediately after introducing the bound and its coefficient. It refers to the white noise model in equation five and the fluctuation condition defined on page three."
+        },
+        "dependencies": "The frozen statement imports Mathlib and defines its quantum predicates locally. The external Trureturing declaration supplies the necessity proof at its fixed revision.",
+        "domains": "Natural dimensions at least two, real visibilities strictly between zero and one, all complex unitaries in the stated dimension, all real energy assignments and all initially diagonal density matrices.",
+        "evidence": {
+          "audit_sha256": "d94b91db69c1704fb101760b56683593c51033a85b8e36003790a97f26d1e53f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "150504d63cca01907c97eeb0760e68634a716a39bbf7eee2b0a0054edadc6996"
+        },
+        "nonvacuity": "The identity belongs to the unitary group and basis projectors are diagonal density matrices. In dimension two the paper’s sufficient region includes initial and final visibilities both equal to one half.",
+        "preparer": "site-publication-471caf96511e51ea825ebd5f5f8570ff928e56ec",
+        "reviewer": "site-review-mXcyOPOLsHJ5IGLJoA88pp2QFkOvQjhIaq75j3W2UM8",
+        "source_sha256": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0",
+        "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
+      },
       "source": {
         "authors": [
           "Konstantin Beyer",
@@ -37,7 +61,7 @@
         "revision": "471caf96511e51ea825ebd5f5f8570ff928e56ec",
         "sha256": "ec2602f2d2a833941b10a99c64ddb2202e1075b5a984ecae6abf8bea3f6f6ae0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "067af7ca6b8cf07d89308efe2072273dafd7acb096d4c10cfbf5f47284aa5458"
     }
   }
