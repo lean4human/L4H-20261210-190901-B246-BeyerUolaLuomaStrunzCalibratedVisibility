@@ -30,7 +30,7 @@ $$
 
 ## Source or original work
 
-Konstantin Beyer, Roope Uola, Kimmo Luoma and Walter T. Strunz, Joint measurability in non-equilibrium quantum thermodynamics, arXiv:2111.02854v2, Physical Review E 106, L022101 (2022), DOI 10.1103/PhysRevE.106.L022101. arXiv:2111.02854v2, p. 4, “A model for a joint observable of unsharp energies,” sentence starting “The ansatz for the effects” in the discussion following equations eight and nine. Model (5) and the following Lüders-instrument sentence are on p. 4. Conditions (i) and (ii) are on p. 3.
+Konstantin Beyer, Roope Uola, Kimmo Luoma and Walter T. Strunz, Joint measurability in non-equilibrium quantum thermodynamics, arXiv:2111.02854v2, Physical Review E 106, L022101 (2022), DOI 10.1103/PhysRevE.106.L022101. On page four, the conjecture is in the right column of the section “A model for a joint observable of unsharp energies”. In the discussion after equations eight and nine, it immediately follows the sentence beginning “The ansatz for the effects”. Equation five and the following text give the white-noise model and the Lüders instrument. Page three defines the average and fluctuation conditions.
 
 ## Definitions and assumptions
 
@@ -40,11 +40,11 @@ The system has dimension $d\ge 2$ and the initial and final visibilities satisfy
 
 Authors: Konstantin Beyer, Roope Uola, Kimmo Luoma, Walter T. Strunz
 
-Location: arXiv:2111.02854v2, p. 4, “A model for a joint observable of unsharp energies,” sentence starting “The ansatz for the effects” in the discussion following equations eight and nine. Model (5) and the following Lüders-instrument sentence are on p. 4. Conditions (i) and (ii) are on p. 3.
+Location: On page four, the conjecture is in the right column of the section “A model for a joint observable of unsharp energies”. In the discussion after equations eight and nine, it immediately follows the sentence beginning “The ansatz for the effects”. Equation five and the following text give the white-noise model and the Lüders instrument. Page three defines the average and fluctuation conditions.
 
-Beyer, Uola, Luoma and Strunz prove sufficiency via Eqs. (6)–(7) on p. 4 and Supplemental Material Eqs. (S.3), (S.18)–(S.19). They conjecture optimality. Trureturing proves universal necessity for the same model in the cited fixed theorem.
+Beyer, Uola, Luoma and Strunz prove sufficiency on page four using equations six through nine. The supplement gives the fluctuation calculation on page six and the sufficient bound on page seven. They conjecture optimality. The fixed Trureturing theorem at lines 313 through 350 proves necessity for the same white-noise model.
 
-Previous manuscript commit: `3003efb57ee3a124c7b879367bae8eb79f6aa1c0`
+Previous manuscript commit: `334c653b26b4e8b55755177b7f24cbb0e7da93b2`
 
 ## 中文题面
 
@@ -76,7 +76,7 @@ $$
 
 ## 中文来源说明
 
-Konstantin Beyer、Roope Uola、Kimmo Luoma 与 Walter T. Strunz，《Joint measurability in non-equilibrium quantum thermodynamics》，arXiv:2111.02854v2，Physical Review E 106, L022101（2022），DOI 10.1103/PhysRevE.106.L022101。arXiv:2111.02854v2，第 4 页“A model for a joint observable of unsharp energies”一节，式八和式九后的讨论，其中以“The ansatz for the effects”起首的一句。第 4 页式 (5) 及其后语句给出白噪声模型与 Lüders 仪器。条件 (i) 和 (ii) 见第 3 页。
+Konstantin Beyer、Roope Uola、Kimmo Luoma 与 Walter T. Strunz，《Joint measurability in non-equilibrium quantum thermodynamics》，arXiv:2111.02854v2，Physical Review E 106, L022101（2022），DOI 10.1103/PhysRevE.106.L022101。第四页右栏，“A model for a joint observable of unsharp energies”一节。式八和式九之后，定位以“The ansatz for the effects”起首的一句及紧接其后的猜想。式五及其后的文字给出白噪声模型与 Lüders 仪器。第三页定义平均条件和涨落条件。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
